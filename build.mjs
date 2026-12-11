@@ -98,6 +98,7 @@ ${t.body.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
       <div class="bio-text">
         ${isBook ? `<p class="brand"><a href="${t.path}">${esc(t.title)}</a></p>` : `<h1>${esc(t.title)}</h1>`}
         <p class="tagline">${esc(t.headline)}</p>
+        <p class="tagline founder">${esc(t.foundedBy)} <a href="https://torrenegra.com">Alexander Torrenegra</a></p>
       </div>
       <nav class="lang-toggle" aria-label="${t.lang === 'es' ? 'idioma' : 'language'}">
         ${toggle('en', 'EN')}
