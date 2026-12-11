@@ -1,0 +1,17 @@
+{
+  "name": "torrenegraconsulting",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Torrenegra Consulting: AI transformation. Bilingual (EN/ES) landing page with a Book a call form.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
