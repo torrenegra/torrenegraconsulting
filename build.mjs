@@ -109,7 +109,7 @@ ${t.body.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
 ${main}
 
   <footer class="site-footer">
-    <p>&copy; ${new Date().getFullYear()} ${esc(t.footer)} &middot; <a href="https://torrenegra.com" ${t.lang === 'es' ? 'lang="en"' : ''}>Alexander Torrenegra</a></p>
+    <p>&copy; ${new Date().getFullYear()} ${esc(t.footer)}</p>
   </footer>
 </main>
 ${isBook ? '<script src="/site.js" defer></script>\n' : ''}</body>
