@@ -44,7 +44,7 @@ function page(t, kind) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'Torrenegra Consulting', url: SITE_URL + '/', parentOrganization: { '@type': 'Organization', name: 'Torre', url: 'https://torre.ai' } },
+      { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'Torrenegra Consulting', url: SITE_URL + '/' },
       { '@type': isBook ? 'ContactPage' : 'WebPage', '@id': url + '#page', url, name: title, description, inLanguage: t.lang, isPartOf: { '@type': 'WebSite', name: 'Torrenegra Consulting', url: SITE_URL + '/' }, about: { '@id': SITE_URL + '/#org' } },
     ],
   };

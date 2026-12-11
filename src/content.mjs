@@ -19,7 +19,7 @@ export const content = {
     body: [
       "it used to be that if your business was broken, you hired McKinsey to fix it. they brought in the smartest people in the world and they worked day and night. they were expensive, but if you had a serious company, you couldn't afford not to hire them.",
       'today, McKinsey and its peers are broken. they are hopelessly captured by the pursuit of the next billable hour, unaccountable for results and more adept at providing political cover than real solutions.',
-      'at Torre, we are building the McKinsey of the AI era. we deliver a complete, world class team to your office to ensure that your company is a leader in the AI era.',
+      'at Torrenegra Consulting, we are building the McKinsey of the AI era. we deliver a complete, world class team to your office to ensure that your company is a leader in the AI era.',
       'we are not only experts at AI, building AI tools a decade before it was cool, we are also workflow experts. we know how to break workflows into their atomic parts, assign them to the lowest cost decision maker, and have accountability and traceability across millions of decisions.',
       'we combine world class AI engineers, forward deployed consultants, and low cost business process outsourcing to deliver 10 times the results for half the cost of what your organization is doing today.',
       'we only get paid when you succeed. or, if you prefer, you pay us for our expertise and you own the solution we develop. regardless of the business model, our solutions will be model-agnostic, ensuring that you are not locked in to any lab or model.',
@@ -63,7 +63,7 @@ export const content = {
     body: [
       'antes, si tu empresa estaba rota, contratabas a McKinsey para arreglarla. traian a las personas mas inteligentes del mundo y trabajaban dia y noche. eran caros, pero si tenias una empresa seria, no podias darte el lujo de no contratarlos.',
       'hoy, McKinsey y sus pares estan rotos. estan atrapados sin remedio en la busqueda de la siguiente hora facturable, no responden por los resultados y son mejores dando cobertura politica que soluciones reales.',
-      'en Torre estamos construyendo el McKinsey de la era de la IA. llevamos a tu oficina un equipo completo, de talla mundial, para asegurar que tu empresa sea lider en la era de la IA.',
+      'en Torrenegra Consulting estamos construyendo el McKinsey de la era de la IA. llevamos a tu oficina un equipo completo, de talla mundial, para asegurar que tu empresa sea lider en la era de la IA.',
       'no solo somos expertos en IA (construiamos herramientas de IA una decada antes de que estuviera de moda), tambien somos expertos en flujos de trabajo. sabemos descomponer un flujo de trabajo en sus partes atomicas, asignar cada decision a quien la pueda tomar al menor costo y tener responsabilidad y trazabilidad sobre millones de decisiones.',
       'combinamos ingenieros de IA de talla mundial, consultores que trabajan desde adentro de tu empresa y tercerizacion de procesos de negocio (BPO) de bajo costo para entregar 10 veces los resultados por la mitad del costo de lo que tu organizacion hace hoy.',
       'solo nos pagas cuando te va bien. o, si prefieres, nos pagas por nuestra experiencia y la solucion que desarrollemos es tuya. sea cual sea el modelo de negocio, nuestras soluciones son agnosticas al modelo, para que no quedes amarrado a ningun laboratorio ni a ningun modelo.',
