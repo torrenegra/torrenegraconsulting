@@ -61,7 +61,6 @@ a:hover { opacity: 0.75; }
 
 /* book a call */
 .book-section { padding: 3rem 0; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); }
-.essay-cta { margin: 3rem 0 4.5rem; }
 .back { margin: 1.5rem 0; }
 .back a { color: var(--muted); }
 .book-section h1 { margin: 0 0 1.5rem; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; }
@@ -89,7 +88,7 @@ a:hover { opacity: 0.75; }
 .bf-done p:last-child { color: var(--muted); }
 
 /* footer */
-.site-footer { margin-top: 0; padding-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+.site-footer { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-strong); color: var(--muted); font-size: 0.85rem; }
 .site-footer a { color: var(--muted); }
 
 @media (max-width: 520px) {
@@ -97,7 +96,6 @@ a:hover { opacity: 0.75; }
   .hero { margin-bottom: 3rem; }
   .topbar { margin-bottom: 2rem; }
   .book-section { padding: 2rem 0; }
-  .essay-cta { margin: 2rem 0 3rem; }
   .bf-fields { grid-template-columns: 1fr; }
   .bf-email, .bf-phone { grid-column: 1 / -1; }
 }

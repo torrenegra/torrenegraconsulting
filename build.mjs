@@ -60,9 +60,7 @@ function page(t, kind) {
   <p class="back"><a href="${t.path}">&larr; ${esc(t.back)}</a></p>`
     : `  <section class="essay" aria-label="${esc(t.headline)}">
 ${t.body.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
-  </section>
-
-  <p class="essay-cta"><a class="btn" href="${t.bookPath}" data-track="book-call" data-place="bottom">${esc(t.cta)}</a></p>`;
+  </section>`;
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
