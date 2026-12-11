@@ -39,4 +39,4 @@ Vercel environment variables:
 
 ## Deploy
 
-Import the repository in Vercel; `vercel.json` sets the build command and output directory. Set the domain, and update `SITE_URL` in `src/content.mjs` if it is not `torrenegraconsulting.com`.
+Import the repository in Vercel; `vercel.json` sets the build command and output directory. Set the domain, and `SITE_URL` in `src/content.mjs` is `https://torrenegra.consulting`.
