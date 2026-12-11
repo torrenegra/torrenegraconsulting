@@ -1,4 +1,4 @@
-// Builds the static site into public/: one page per language (/ and /es/), plus CSS and JS. Visual style copied from torrenegra.com.
+// Builds the static site into public/: a home page and a Book a call page per language, plus CSS and JS. Visual style copied from torrenegra.com.
 // The Book a call endpoint lives in api/book-a-call.js (Vercel Function) and is not part of this build.
 import { mkdir, rm, writeFile, copyFile } from 'node:fs/promises';
 import { content, SITE_URL } from './src/content.mjs';
@@ -18,7 +18,7 @@ function bookForm(t, id) {
       <div class="bf-field bf-source"><label class="sc" for="${id}-source">${esc(f.source)} <span class="opt">(${esc(f.optional)})</span></label><input id="${id}-source" name="source" type="text" maxlength="300"></div>
     </div>
     <div class="bf-hp" aria-hidden="true"><label for="${id}-website">${esc(f.honeypot)}</label><input id="${id}-website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
-    <input type="hidden" name="page" value="${esc(t.path)}">
+    <input type="hidden" name="page" value="${esc(t.bookPath)}">
     <input type="hidden" name="lang" value="${t.lang}">
     <p class="bf-error" role="alert" hidden></p>
     <div class="bf-submit"><button class="btn" type="submit">${esc(f.submit)}</button></div>
@@ -31,31 +31,53 @@ function bookForm(t, id) {
 </div>`;
 }
 
-function page(t) {
+// Two pages per language: the home page (text + button) and a standalone Book a call page with the form.
+const pathFor = (t, kind) => (kind === 'book' ? t.bookPath : t.path);
+
+function page(t, kind) {
   const other = t.lang === 'en' ? content.es : content.en;
-  const url = SITE_URL + t.path;
+  const url = SITE_URL + pathFor(t, kind);
+  const enUrl = SITE_URL + pathFor(content.en, kind), esUrl = SITE_URL + pathFor(content.es, kind);
+  const isBook = kind === 'book';
+  const title = isBook ? `${t.form.heading} | ${t.title}` : `${t.title} | ${t.headline}`;
+  const description = isBook ? t.bookDescription : t.description;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': SITE_URL + '/#org', name: 'Torrenegra Consulting', url: SITE_URL + '/', parentOrganization: { '@type': 'Organization', name: 'Torre', url: 'https://torre.ai' } },
-      { '@type': 'WebPage', '@id': url + '#page', url, name: `${t.title} | ${t.headline}`, description: t.description, inLanguage: t.lang, isPartOf: { '@type': 'WebSite', name: 'Torrenegra Consulting', url: SITE_URL + '/' }, about: { '@id': SITE_URL + '/#org' } },
+      { '@type': isBook ? 'ContactPage' : 'WebPage', '@id': url + '#page', url, name: title, description, inLanguage: t.lang, isPartOf: { '@type': 'WebSite', name: 'Torrenegra Consulting', url: SITE_URL + '/' }, about: { '@id': SITE_URL + '/#org' } },
     ],
   };
+  const toggle = (l, label) => {
+    const target = l === 'en' ? content.en : content.es, on = t.lang === l;
+    return `<a class="lang-btn${on ? ' active' : ''}" href="${pathFor(target, kind)}" hreflang="${l}" lang="${l}"${on ? ' aria-current="page"' : ''}>${label}</a>`;
+  };
+  const main = isBook
+    ? `  <section class="book-section" aria-labelledby="book-title">
+    <h1 id="book-title">${esc(t.form.heading)}</h1>
+    ${bookForm(t, 'bf')}
+  </section>
+  <p class="back"><a href="${t.path}">&larr; ${esc(t.back)}</a></p>`
+    : `  <section class="essay" aria-label="${esc(t.headline)}">
+${t.body.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
+  </section>
+
+  <p class="essay-cta"><a class="btn" href="${t.bookPath}" data-track="book-call" data-place="bottom">${esc(t.cta)}</a></p>`;
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(t.title)} | ${esc(t.headline)}</title>
-<meta name="description" content="${esc(t.description)}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${SITE_URL}/">
-<link rel="alternate" hreflang="es" href="${SITE_URL}/es/">
-<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">
+<link rel="alternate" hreflang="en" href="${enUrl}">
+<link rel="alternate" hreflang="es" href="${esUrl}">
+<link rel="alternate" hreflang="x-default" href="${enUrl}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Torrenegra Consulting">
-<meta property="og:title" content="${esc(t.title)}">
-<meta property="og:description" content="${esc(t.description)}">
+<meta property="og:title" content="${esc(isBook ? title : t.title)}">
+<meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:locale:alternate" content="${other.locale}">
@@ -74,49 +96,41 @@ function page(t) {
   <header class="hero">
     <div class="topbar">
       <div class="bio-text">
-        <h1>${esc(t.title)}</h1>
+        ${isBook ? `<p class="brand"><a href="${t.path}">${esc(t.title)}</a></p>` : `<h1>${esc(t.title)}</h1>`}
         <p class="tagline">${esc(t.headline)}</p>
       </div>
       <nav class="lang-toggle" aria-label="${t.lang === 'es' ? 'idioma' : 'language'}">
-        <a class="lang-btn${t.lang === 'en' ? ' active' : ''}" href="/" hreflang="en" lang="en"${t.lang === 'en' ? ' aria-current="page"' : ''}>EN</a>
-        <a class="lang-btn${t.lang === 'es' ? ' active' : ''}" href="/es/" hreflang="es" lang="es"${t.lang === 'es' ? ' aria-current="page"' : ''}>ES</a>
+        ${toggle('en', 'EN')}
+        ${toggle('es', 'ES')}
       </nav>
     </div>
-    <a class="btn" href="#book" data-track="book-call" data-place="hero">${esc(t.cta)}</a>
+    ${isBook ? '' : `<a class="btn" href="${t.bookPath}" data-track="book-call" data-place="hero">${esc(t.cta)}</a>`}
   </header>
 
-  <section class="essay" aria-label="${esc(t.headline)}">
-${t.body.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
-  </section>
-
-  <section class="book-section" id="book" aria-labelledby="book-title">
-    <h2 id="book-title">${esc(t.form.heading)}</h2>
-    ${bookForm(t, 'bf')}
-  </section>
+${main}
 
   <footer class="site-footer">
     <p>&copy; ${new Date().getFullYear()} ${esc(t.footer)} &middot; <a href="https://torrenegra.com" ${t.lang === 'es' ? 'lang="en"' : ''}>Alexander Torrenegra</a></p>
   </footer>
 </main>
-<dialog class="book-dialog" id="book-dialog" aria-label="${esc(t.cta)}">
-  <button class="bd-close" type="button" data-book-close aria-label="${esc(t.form.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <h2 class="bd-title">${esc(t.form.heading)}</h2>
-  ${bookForm(t, 'bd')}
-</dialog>
-<script src="/site.js" defer></script>
-</body>
+${isBook ? '<script src="/site.js" defer></script>\n' : ''}</body>
 </html>
 `;
 }
 
 await rm(OUT, { recursive: true, force: true });
-await mkdir(`${OUT}/es`, { recursive: true });
-await writeFile(`${OUT}/index.html`, page(content.en));
-await writeFile(`${OUT}/es/index.html`, page(content.es));
+const pages = [];
+for (const t of [content.en, content.es]) for (const kind of ['home', 'book']) {
+  const dir = OUT + pathFor(t, kind);
+  await mkdir(dir, { recursive: true });
+  await writeFile(dir + 'index.html', page(t, kind));
+  pages.push(kind);
+}
 for (const f of ['styles.css', 'site.js', 'favicon.svg', 'robots.txt']) await copyFile(`src/${f}`, `${OUT}/${f}`);
+const alts = (kind) => `<xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${pathFor(content.en, kind)}"/><xhtml:link rel="alternate" hreflang="es" href="${SITE_URL}${pathFor(content.es, kind)}"/>`;
 await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['/', '/es/'].map((p) => `  <url><loc>${SITE_URL}${p}</loc><xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/"/><xhtml:link rel="alternate" hreflang="es" href="${SITE_URL}/es/"/></url>`).join('\n')}
+${[content.en, content.es].flatMap((t) => ['home', 'book'].map((k) => `  <url><loc>${SITE_URL}${pathFor(t, k)}</loc>${alts(k)}</url>`)).join('\n')}
 </urlset>
 `);
-console.log('Built public/ (en, es)');
+console.log(`Built public/ (${pages.length} pages)`);

@@ -1,9 +1,7 @@
-/* Book a call: every link to #book opens the form in a pop-up; without JavaScript it scrolls to the inline form.
-   Submits to /api/book-a-call (same behaviour as the staffing sites). */
+/* Book a call form, on its own page (/book-a-call/, /es/agenda-una-llamada/).
+   Submits to /api/book-a-call (same behaviour as the staffing sites). Without JavaScript the form posts normally. */
 (function () {
   var d = document;
-  var dialog = d.getElementById('book-dialog');
-  var firstField = function (root) { var f = root && root.querySelector('form:not([hidden]) input:not([type=hidden]):not([tabindex="-1"])'); if (f) f.focus({ preventScroll: true }); };
   var track = function (name, props) {
     try {
       if (window.plausible) window.plausible(name, { props: props });
@@ -11,18 +9,6 @@
       if (window.dataLayer) window.dataLayer.push(Object.assign({ event: name }, props));
     } catch (err) {}
   };
-
-  d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (a.getAttribute('href') !== '#book') return;
-    if (a.dataset.track) track(a.dataset.track, { location: a.dataset.place || '', page: location.pathname });
-    if (dialog && dialog.showModal) { e.preventDefault(); dialog.showModal(); d.documentElement.classList.add('book-open'); firstField(dialog); }
-  });
-  if (dialog) {
-    dialog.addEventListener('close', function () { d.documentElement.classList.remove('book-open'); });
-    dialog.addEventListener('click', function (e) { if (e.target === dialog || e.target.closest('[data-book-close]')) dialog.close(); });
-  }
 
   d.querySelectorAll('[data-book-form]').forEach(function (form) {
     var box = form.closest('[data-book]'), done = box.querySelector('.bf-done'), err = form.querySelector('.bf-error'), btn = form.querySelector('button[type=submit]'), label = btn.textContent;
